@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ app_name }} — {{ tagline }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a class="brand" href="#home">
+      <span class="brand-mark">R</span>
+      <span class="brand-name">{{ app_name }}</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link" href="#home" data-scroll-id="home">Home</a>
+      <a class="nav-link" href="#problem" data-scroll-id="problem">Problem</a>
+      <a class="nav-link" href="#features" data-scroll-id="features">Features</a>
+      <a class="nav-link" href="#how-it-works" data-scroll-id="how-it-works">How it works</a>
+      <a class="nav-link" href="#tech-stack" data-scroll-id="tech-stack">Tech stack</a>
+      <a class="nav-link btn btn-primary btn-sm" href="#screening">Start screening</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <span class="theme-icon sun">&#9728;</span>
+        <span class="theme-icon moon">&#9790;</span>
+      </button>
+      <span class="pill status-pill" id="model-status">
+        <span class="dot"></span>
+        <span id="model-status-text">{{ 'Model ready' if model_ready else 'Model not trained yet' }}</span>
+      </span>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="home">
+  <div class="hero-inner">
+<h1>RetinaScan AI</h1>
+    <p class="hero-tagline">AI-assisted diabetic retinopathy screening from retinal fundus photographs — with ResNet-50 classification, Grad-CAM explainability, and PDF reporting.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-large" href="#screening">Start screening</a>
+      <a class="btn btn-outline btn-large" href="#how-it-works">How it works</a>
+    </div>
+    <p class="hero-disclaimer">{{ disclaimer }}</p>
+  </div>
+</header>
+
+<!-- ===================== MAIN ===================== -->
+<main class="container">
+
+  <!-- Problem -->
+  <section class="section" id="problem">
+    <div class="section-head">
+      <span class="section-kicker">The challenge</span>
+      <h2 class="section-title">Diabetic retinopathy needs scalable screening</h2>
+      <p class="section-lead">DR is a leading cause of preventable blindness, but expert grading does not scale — especially in underserved areas.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="prob-card">
+        <div class="prob-num">01</div>
+        <h3>Expert shortage</h3>
+        <p>Far more fundus images need review than trained graders are available, creating backlogs and delayed referrals.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-num">02</div>
+        <h3>Opaque predictions</h3>
+        <p>Deep-learning results are often a black box. Clinicians need to understand which image features drove a decision.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-num">03</div>
+        <h3>Privacy &amp; reproducibility</h3>
+        <p>Retinal photographs are sensitive health data. Originals must not be retained, and every scan needs an auditable summary.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objectives -->
+  <section class="section bg-alt" id="objectives">
+    <div class="section-head">
+      <span class="section-kicker">Project goals</span>
+      <h2 class="section-title">What RetinaScan AI delivers</h2>
+    </div>
+    <div class="objectives-grid">
+      <div class="obj-card">
+        <h3>Five-class DR grading</h3>
+        <p>Classifies fundus photos into No DR, Mild NPDR, Moderate NPDR, Severe NPDR, and Proliferative DR.</p>
+      </div>
+      <div class="obj-card">
+        <h3>Grad-CAM explainability</h3>
+        <p>Heatmap overlay shows which retinal regions influenced each prediction.</p>
+      </div>
+      <div class="obj-card">
+        <h3>PDF screening report</h3>
+        <p>One-page ReportLab summary with grade badge, per-class scores, and images — downloadable after every scan.</p>
+      </div>
+      <div class="obj-card">
+        <h3>Privacy by design</h3>
+        <p>Original uploads are deleted immediately after analysis. No images are stored on the server.</p>
+      </div>
+      <div class="obj-card">
+        <h3>Automated dataset</h3>
+        <p>APTOS 2019 dataset downloads via Kaggle API using KAGGLE_API_TOKEN — never hardcoded.</p>
+      </div>
+      <div class="obj-card">
+        <h3>Flask web API</h3>
+        <p>/predict, /results, /report, /health, and /api/metrics endpoints power the frontend.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="section-head">
+      <span class="section-kicker">Capabilities</span>
+      <h2 class="section-title">Key features</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">&#128247;</div>
+        <h3>Drag-and-drop upload</h3>
+        <p>PNG / JPG / JPEG fundus photographs, max 15 MB, with instant preview and validation.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">&#128169;</div>
+        <h3>AI prediction</h3>
+        <p>ResNet-50 fine-tuned on APTOS 2019 predicts DR severity with per-class softmax scores.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">&#128295;</div>
+        <h3>Grad-CAM overlay</h3>
+        <p>Colourised heatmap highlights the image regions that shaped the prediction.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">&#128196;</div>
+        <h3>PDF report</h3>
+        <p>Downloadable one-page screening summary for records and clinician review.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech stack -->
+  <section class="section bg-alt" id="tech-stack">
+    <div class="section-head">
+      <span class="section-kicker">Built with</span>
+      <h2 class="section-title">Technology stack</h2>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card"><span class="tech-name">Flask</span><span class="tech-role">Web backend &amp; API</span></div>
+      <div class="tech-card"><span class="tech-name">PyTorch / Torchvision</span><span class="tech-role">ResNet-50 model</span></div>
+      <div class="tech-card"><span class="tech-name">Grad-CAM</span><span class="tech-role">Explainability heatmaps</span></div>
+      <div class="tech-card"><span class="tech-name">ReportLab</span><span class="tech-role">PDF screening reports</span></div>
+      <div class="tech-card"><span class="tech-name">Kaggle API</span><span class="tech-role">APTOS 2019 dataset</span></div>
+      <div class="tech-card"><span class="tech-name">HTML/CSS/JS</span><span class="tech-role">Vanilla frontend (no framework)</span></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how-it-works">
+    <div class="section-head">
+      <span class="section-kicker">User journey</span>
+      <h2 class="section-title">How the AI screening works</h2>
+    </div>
+    <div class="journey">
+      <div class="journey-step active">
+        <div class="journey-num">1</div>
+        <div class="journey-body">
+          <h3>Upload</h3>
+          <p>Select a retinal fundus photograph. The image is validated for size, brightness and clarity before analysis.</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-num">2</div>
+        <div class="journey-body">
+          <h3>Preprocess</h3>
+          <p>Centre-cropped, resized to 224&times;224 and ImageNet-normalised — identical to training preprocessing.</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-num">3</div>
+        <div class="journey-body">
+          <h3>Predict</h3>
+          <p>A fine-tuned ResNet-50 classifies the image into one of five DR severity grades with per-class scores.</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-num">4</div>
+        <div class="journey-body">
+          <h3>Explain</h3>
+          <p>Grad-CAM produces a heatmap of the retinal regions that influenced the decision.</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-num">5</div>
+        <div class="journey-body">
+          <h3>Report</h3>
+          <p>A one-page PDF screening summary is generated and can be downloaded for your records.</p>
+        </div>
+      </div>
+    </div>
+    <p class="journey-note">Grades: 0 No DR &middot; 1 Mild NPDR &middot; 2 Moderate NPDR &middot; 3 Severe NPDR &middot; 4 Proliferative DR</p>
+  </section>
+
+  <!-- Screening interface -->
+  <section class="section screening-section" id="screening">
+    <div class="screening-header">
+      <a class="btn btn-outline btn-sm" href="#home">&larr; Back to overview</a>
+      <a class="btn btn-primary btn-sm" href="#screening" id="restart-screening">New scan</a>
+    </div>
+
+    <!-- Upload card -->
+    <section class="card upload-card" id="upload-card">
+      <div class="card-head">
+        <h2 class="card-title">1. Upload a fundus photograph</h2>
+        <p class="card-sub">PNG, JPG or JPEG &mdash; max 15 MB. The original image is deleted right after analysis.</p>
+      </div>
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" id="file-input" accept="image/png,image/jpeg,image/jpg" hidden>
+        <div class="drop-icon">&#128247;</div>
+        <div class="drop-title" id="drop-title">Drag &amp; drop an image here, or click to browse</div>
+        <div class="drop-hint" id="drop-hint">Supported: PNG &middot; JPG &middot; JPEG</div>
+        <div class="file-name" id="file-name" style="display:none;"></div>
+        <button class="btn btn-primary btn-large" id="analyse-btn" disabled>Analyse image</button>
+      </div>
+      <div class="upload-footer">
+        <span class="note" id="error-msg" style="color:#ef4444; display:none;"></span>
+      </div>
+    </section>
+
+    <!-- Analysing overlay -->
+    <div class="analysing-overlay" id="analysing-overlay" style="display:none;">
+      <div class="analysing-card">
+        <div class="analysing-spinner"></div>
+        <div class="analysing-title">Analysing image&#8230;</div>
+        <div class="analysing-sub">Running ResNet-50 inference and Grad-CAM. Please wait.</div>
+        <div class="analysing-steps">
+          <div class="analysing-step"><span class="step-dot"></span><span>Validating image</span></div>
+          <div class="analysing-step"><span class="step-dot"></span><span>Preprocessing (224&times;224)</span></div>
+          <div class="analysing-step"><span class="step-dot"></span><span>AI prediction</span></div>
+          <div class="analysing-step"><span class="step-dot"></span><span>Grad-CAM heatmap</span></div>
+          <div class="analysing-step"><span class="step-dot"></span><span>PDF report</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results card -->
+    <section class="card results-card" id="results-card" style="display:none;">
+      <div class="card-head">
+        <h2 class="card-title">2. Screening result</h2>
+        <a class="btn btn-outline btn-sm" href="#screening" id="new-scan-link">New scan</a>
+      </div>
+
+      <!-- Risk-based result alert -->
+      <div class="risk-alert" id="risk-alert" style="display:none;">
+        <div class="risk-alert-content" id="risk-alert-content"></div>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-block grade-block">
+          <div class="badge-label">Predicted grade</div>
+          <div class="grade" id="grade-badge" style="--grade-color:#0ea5a5;">&mdash;</div>
+          <div class="confidence" id="confidence-text">&mdash;</div>
+          <a class="btn btn-primary btn-small" id="download-pdf" download>Download PDF report</a>
+        </div>
+
+        <div class="result-block scores-block">
+          <div class="badge-label">Per-class softmax scores</div>
+          <div class="scores-list" id="scores-list"></div>
+        </div>
+
+        <div class="result-block images-block">
+          <div class="img-pair">
+            <div class="img-frame">
+              <div class="img-caption">Preprocessed input</div>
+              <img id="img-input" src="" alt="Preprocessed input">
+            </div>
+            <div class="img-frame">
+              <div class="img-caption">Grad-CAM overlay</div>
+              <img id="img-gradcam" src="" alt="Grad-CAM overlay">
+            </div>
+          </div>
+          <p class="img-note">Grad-CAM highlights the retinal regions that influenced the prediction. It is an explanation aid, not a diagnosis.</p>
+        </div>
+      </div>
+
+      <div class="warnings-box" id="warnings-box" style="display:none;"></div>
+    </section>
+  </section>
+
+  <!-- Metrics -->
+  <section class="section bg-alt" id="metrics">
+    <div class="section-head">
+      <span class="section-kicker">Performance</span>
+      <h2 class="section-title">Model performance (held-out test set)</h2>
+    </div>
+    <div class="metrics-grid" id="metrics-grid">
+      <div class="metric-card loading"><div class="metric-value">-</div><div class="metric-label">Accuracy</div></div>
+      <div class="metric-card loading"><div class="metric-value">-</div><div class="metric-label">Quadratic kappa</div></div>
+      <div class="metric-card loading"><div class="metric-value">-</div><div class="metric-label">Macro F1-score</div></div>
+      <div class="metric-card loading"><div class="metric-value">-</div><div class="metric-label">Test images</div></div>
+    </div>
+    <p class="metrics-note">Metrics appear here once training has been run (see README). Figures are from the independent held-out test split and are noisy on small test sets.</p>
+  </section>
+
+  <!-- About / disclaimer -->
+  <section class="section" id="about">
+    <div class="section-head">
+      <span class="section-kicker">About</span>
+      <h2 class="section-title">About this project</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>ResNet-50 classifier</h3>
+        <p>A convolutional neural network fine-tuned on labelled retinal fundus photographs from the APTOS 2019 dataset, classifying images into five diabetic retinopathy severity grades.</p>
+      </div>
+      <div class="about-card">
+        <h3>Grad-CAM explainability</h3>
+        <p>Gradient-weighted Class Activation Mapping produces a heatmap of the image regions that influenced each prediction.</p>
+      </div>
+      <div class="about-card">
+        <h3>Privacy by design</h3>
+        <p>Original uploads are deleted immediately after analysis. Nothing is stored on the server.</p>
+      </div>
+    </div>
+    <div class="disclaimer-box">
+      <strong>Important:</strong> {{ app_name }} is an academic prototype, not a medical device. It must not be used to diagnose, rule out or treat diabetic retinopathy. A qualified ophthalmologist must perform and interpret clinical screening.
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container"></div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

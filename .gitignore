@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+.env
+data/*
+!data/.gitkeep
+model/*
+!model/.gitkeep
+outputs/*
+!outputs/.gitkeep
+.ipynb_checkpoints/
+*.egg-info/
+.DS_Store
